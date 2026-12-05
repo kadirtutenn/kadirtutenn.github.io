@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { appById, type TitleBarProps, type WindowToolbarProps } from "@/themes/contract";
-import { SITE_URL } from "@/lib/site";
+import { BASE, SITE_URL } from "@/lib/site";
 import { play } from "@/audio";
 
 const isMac = () => typeof document !== "undefined" && document.documentElement.dataset.env === "mac";
@@ -153,7 +153,7 @@ export function MacToolbar({ app, path }: WindowToolbarProps) {
               <span><Icon d={G.plus} /></span>
             </div>
             {app === "resume" ? (
-              <a className="mac-tb__btn" href="/resume.pdf" aria-label="Download résumé as PDF"><Icon d={G.download} /></a>
+              <a className="mac-tb__btn" href={`${BASE}/resume.pdf`} aria-label="Download résumé as PDF"><Icon d={G.download} /></a>
             ) : null}
             <ShareButton />
             <SearchPill text="Search" />

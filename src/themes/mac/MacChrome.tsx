@@ -1,4 +1,6 @@
 "use client";
+import { BASE } from "@/lib/site";
+
 // owner: MAC agent. Menu bar, desktop shortcuts, Dock, wallpaper (CSS).
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -6,7 +8,7 @@ import { Suspense, useEffect, useRef, useState, type CSSProperties, type Keyboar
 import { APPS, appForPath, type ChromeProps, type Group } from "@/themes/contract";
 import { usePrefs } from "@/lib/prefs";
 
-const icon = (key: string) => `/icons/mac/${key}.svg`;
+const icon = (key: string) => `${BASE}/icons/mac/${key}.svg`;
 const GROUPS: [Group, string][] = [
   ["professional", "Professional"],
   ["intellectual", "Intellectual"],

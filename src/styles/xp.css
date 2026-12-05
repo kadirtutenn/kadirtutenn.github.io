@@ -24,7 +24,7 @@
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: #0b2f45 url("/xp/wallpaper.svg") center / cover no-repeat;
+  background: #0b2f45 url("/portfolio/xp/wallpaper.svg") center / cover no-repeat;
 }
 
 [data-env="xp"] .xp-icons {
@@ -1293,7 +1293,7 @@ html[data-motion="reduce"][data-env="xp"] .xp-console-head::after {
   top: 6px;
   width: 36px;
   height: 36px;
-  background: var(--xp-item-icon, url("/icons/xp/file.svg")) center / contain no-repeat;
+  background: var(--xp-item-icon, url("/portfolio/icons/xp/file.svg")) center / contain no-repeat;
 }
 [data-env="xp"] .app-window:is([data-xp="Explorer"], [data-xp="MyComputer"]) .entry-index > li:is(:hover, :focus-within) {
   border-color: #c1d2ee;
@@ -1329,25 +1329,25 @@ html[data-motion="reduce"][data-env="xp"] .xp-console-head::after {
   z-index: 1;
 }
 [data-env="xp"] .app-window[data-app="projects"] {
-  --xp-item-icon: url("/icons/xp/projects.svg");
+  --xp-item-icon: url("/portfolio/icons/xp/projects.svg");
 }
 [data-env="xp"] .app-window[data-app="opensource"] {
-  --xp-item-icon: url("/icons/xp/opensource.svg");
+  --xp-item-icon: url("/portfolio/icons/xp/opensource.svg");
 }
 [data-env="xp"] .app-window[data-app="experience"] {
-  --xp-item-icon: url("/icons/xp/experience.svg");
+  --xp-item-icon: url("/portfolio/icons/xp/experience.svg");
 }
 [data-env="xp"] .app-window[data-app="education"] {
-  --xp-item-icon: url("/icons/xp/education.svg");
+  --xp-item-icon: url("/portfolio/icons/xp/education.svg");
 }
 [data-env="xp"] .app-window[data-app="places"] {
-  --xp-item-icon: url("/icons/xp/places.svg");
+  --xp-item-icon: url("/portfolio/icons/xp/places.svg");
 }
 [data-env="xp"] .app-window[data-app="interests"] {
-  --xp-item-icon: url("/icons/xp/interests.svg");
+  --xp-item-icon: url("/portfolio/icons/xp/interests.svg");
 }
 [data-env="xp"] .app-window[data-app="stack"] {
-  --xp-item-icon: url("/icons/xp/drive.svg");
+  --xp-item-icon: url("/portfolio/icons/xp/drive.svg");
 }
 
 /* Notepad: white editor, fixed-width text */

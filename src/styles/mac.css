@@ -31,7 +31,7 @@
 [data-env="mac"] .mac-wallpaper {
   position: absolute;
   inset: 0;
-  background: #1a2140 url("/mac/wallpaper.svg") center / cover no-repeat;
+  background: #1a2140 url("/portfolio/mac/wallpaper.svg") center / cover no-repeat;
 }
 
 /* Desktop document icon (top-right, like a clean macOS desktop). */
@@ -1128,11 +1128,11 @@ html[data-win="inactive"][data-env="mac"] .app-window::before {
   content: "";
   width: 64px;
   height: 64px;
-  background: url("/icons/mac/file.svg") center / contain no-repeat;
+  background: url("/portfolio/icons/mac/file.svg") center / contain no-repeat;
 }
 [data-env="mac"] .app-window[data-app="projects"] :is(.card-grid, .collection, .cards) > li:not(:has(img))::before,
 [data-env="mac"] .app-window[data-app="opensource"] :is(.card-grid, .collection, .cards) > li:not(:has(img))::before {
-  background-image: url("/icons/mac/folder.svg");
+  background-image: url("/portfolio/icons/mac/folder.svg");
 }
 [data-env="mac"] .app-window__content :is(.card-grid, .collection, .cards) > li > a {
   display: flex;
@@ -1230,7 +1230,7 @@ html[data-win="inactive"][data-env="mac"] .app-window::before {
   z-index: 1;
   border-right: 0.5px solid rgba(0, 0, 0, 0.14);
   background:
-    url("/mac/resume-thumb.svg") 50% 22px / 76px 98px no-repeat,
+    url("/portfolio/mac/resume-thumb.svg") 50% 22px / 76px 98px no-repeat,
     var(--mac-sidebar);
   -webkit-backdrop-filter: var(--mac-material);
   backdrop-filter: var(--mac-material);
@@ -1417,7 +1417,7 @@ html[data-win="inactive"][data-env="mac"] .app-window::before {
   content: "";
   width: 16px;
   height: 16px;
-  background: url("/icons/mac/story.svg") center / contain no-repeat;
+  background: url("/portfolio/icons/mac/story.svg") center / contain no-repeat;
 }
 [data-env="mac"] .app-window[data-mac="TextEdit"] .app-window__content {
   padding: 48px max(44px, calc(50% - 35ch)) 72px;
@@ -1553,7 +1553,7 @@ html[data-win="inactive"][data-env="mac"] .app-window::before {
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: #fff url("/icons/mac/bookmarks.svg") center / 30px no-repeat;
+  background: #fff url("/portfolio/icons/mac/bookmarks.svg") center / 30px no-repeat;
   box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12);
 }
 [data-env="mac"] .app-window[data-mac="Safari"] .app-window__content :is(.card-grid, .collection, .cards) .badge {

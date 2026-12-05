@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/site";
 import Link from "next/link";
 import { AppWindow } from "@/components/AppWindow";
 import { Markdown } from "@/components/content/Markdown";
@@ -38,7 +39,7 @@ export default async function ResumePage() {
         <DocHeader title={str(profile.name)} lede={str(profile.headline)}>
           <Meta items={[str(profile.location)]} />
           <p className="doc-actions">
-            <a className="button" href="/resume.pdf" download>
+            <a className="button" href={`${BASE}/resume.pdf`} download>
               Download PDF
             </a>
           </p>

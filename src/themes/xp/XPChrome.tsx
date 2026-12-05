@@ -1,4 +1,5 @@
 "use client";
+import { BASE } from "@/lib/site";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useId, useRef, useState } from "react";
@@ -6,7 +7,7 @@ import { APPS, appForPath, type ChromeProps } from "@/themes/contract";
 import { usePrefs } from "@/lib/prefs";
 import { play } from "@/audio";
 
-const icon = (key: string) => `/icons/xp/${key}.svg`;
+const icon = (key: string) => `${BASE}/icons/xp/${key}.svg`;
 const initials = (name: string) =>
   name
     .split(/\s+/)
@@ -156,7 +157,7 @@ function XPDesktop({ shortcuts, ownerName, pathname }: ChromeProps & { pathname:
           onClick={toggle}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/xp/start-logo.svg" alt="" width={20} height={20} />
+          <img src={`${BASE}/xp/start-logo.svg`} alt="" width={20} height={20} />
           <span>start</span>
         </button>
         <div className="xp-tasks">

@@ -5,9 +5,9 @@ import { useEffect, useRef } from "react";
 import type { MouseEvent, RefObject } from "react";
 import { APPS, appById, type AppId, type TitleBarProps, type WindowToolbarProps, type XpApp } from "@/themes/contract";
 import { play } from "@/audio";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, BASE } from "@/lib/site";
 
-const icon = (key: string) => `/icons/xp/${key}.svg`;
+const icon = (key: string) => `${BASE}/icons/xp/${key}.svg`;
 const reducedMotion = () =>
   document.documentElement.dataset.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
