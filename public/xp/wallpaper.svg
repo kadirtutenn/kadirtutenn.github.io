@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Original abstract wallpaper: deep ink-teal field crossed by layered ribbons of light, amber ember and a fine dot lattice. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071a2b"/>
+      <stop offset=".55" stop-color="#0b2f45"/>
+      <stop offset="1" stop-color="#12466a"/>
+    </linearGradient>
+    <linearGradient id="r1" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1fb8c4" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#27c3c8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#9be7ea" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="r2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#4b6fd8" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#4b6fd8" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#a9b8ff" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="r3" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff9a3c" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#ffb24d" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#ffe3a8" stop-opacity=".9"/>
+    </linearGradient>
+    <radialGradient id="ember" cx="1180" cy="330" r="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd58a" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffd58a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#04121f" stop-opacity=".7"/>
+      <stop offset=".3" stop-color="#04121f" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#9be7ea" fill-opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#dots)"/>
+  <circle cx="1180" cy="330" r="360" fill="url(#ember)"/>
+  <path d="M-80 900C260 780 520 860 800 640S1260 300 1700 120V330C1300 470 1100 760 780 860S160 1060-80 1040Z" fill="url(#r2)"/>
+  <path d="M-80 780C240 700 540 760 820 540S1280 230 1700 40V160C1330 330 1120 640 800 740S120 900-80 900Z" fill="url(#r1)"/>
+  <path d="M300 1040C620 960 900 900 1120 700S1480 420 1700 380V470C1500 520 1320 700 1100 840S640 1060 300 1060Z" fill="url(#r3)" fill-opacity=".8"/>
+  <path d="M-80 640C300 600 560 600 860 400S1300 120 1700-40" fill="none" stroke="#c9f4f5" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M-80 700C280 660 580 680 880 470S1320 190 1700 20" fill="none" stroke="#c9f4f5" stroke-opacity=".2" stroke-width="1"/>
+  <rect width="1600" height="1000" fill="url(#shade)"/>
+</svg>

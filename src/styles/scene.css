@@ -1,0 +1,770 @@
+/* owner: W2-SCENE — opening scene + environment selector */
+
+/* ───────────────────────── visibility gate (pre-paint) ───────────────────────── */
+.intro {
+  display: none;
+}
+html[data-intro="pending"] .intro {
+  display: block;
+}
+
+/* ───────────────────────── room ───────────────────────── */
+.intro {
+  --horizon: 58;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(120% 95% at 40% 16%, var(--wall-hi) 0%, var(--wall-mid) 52%, var(--wall-lo) 100%);
+  transition: opacity 0.55s ease 0.5s, background 0.5s ease;
+}
+[data-env="xp"] .intro,
+:root:not([data-env]) .intro {
+  --wall-hi: #efe9de;
+  --wall-mid: #ddd5c6;
+  --wall-lo: #b9b09f;
+  --desk-far: #d6cebf;
+  --desk-near: #b9af9c;
+  --ink: #4b4438;
+  font-family: Tahoma, Verdana, sans-serif;
+}
+[data-env="mac"] .intro {
+  --wall-hi: #f6f6f7;
+  --wall-mid: #e5e6e9;
+  --wall-lo: #c5c8cd;
+  --desk-far: #e2e3e6;
+  --desk-near: #c8cace;
+  --ink: #3a3c40;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Inter, system-ui, sans-serif;
+}
+/* photographic grain + lens vignette over everything */
+.intro::before,
+.intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.intro::before {
+  background: radial-gradient(130% 100% at 50% 42%, transparent 55%, rgb(20 14 4 / 0.2) 100%);
+}
+.intro::after {
+  opacity: 0.32;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.intro__camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transition: transform 1.05s cubic-bezier(0.62, 0, 0.3, 1);
+}
+.intro__stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100vw, 160vh);
+  aspect-ratio: 16 / 10;
+  translate: -50% -50%;
+}
+.intro__desk {
+  position: absolute;
+  left: -80%;
+  width: 260%;
+  top: calc(var(--horizon) * 1%);
+  height: 140%;
+  background:
+    radial-gradient(28% 22% at 50% 14%, rgb(255 255 255 / 0.38), transparent 70%),
+    linear-gradient(180deg, transparent 0, var(--desk-far) 4%, var(--desk-near) 55%);
+  transition: background 0.5s ease;
+}
+
+/* ───────────────────────── hardware placement ───────────────────────── */
+.rig {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.45s ease, visibility 0s;
+}
+[data-env="mac"] .rig--xp,
+[data-env="xp"] .rig--mac,
+:root:not([data-env]) .rig--mac {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1.2%) scale(0.985);
+  filter: blur(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease, visibility 0s 0.35s;
+}
+.rig--front {
+  z-index: 4;
+  pointer-events: none;
+}
+.it {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--w) * 1%);
+}
+.hw {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.hw--glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.it--mon {
+  aspect-ratio: 620 / 580;
+}
+.mon--aio {
+  aspect-ratio: 640 / 580;
+}
+.it--reader {
+  aspect-ratio: 300 / 160;
+}
+
+.rig--xp .it--tower { --x: 7; --y: 22.5; --w: 12.5; }
+.rig--xp .it--mon { --x: 31; --y: 15.5; --w: 35; }
+.rig--xp .it--kb { --x: 24; --y: 68; --w: 42; }
+.rig--xp .it--mouse { --x: 69.5; --y: 73.5; --w: 5; }
+.rig--mac .it--mon { --x: 29; --y: 9; --w: 42; }
+.rig--mac .it--kb { --x: 30; --y: 71.5; --w: 34; }
+.rig--mac .it--mouse { --x: 67.5; --y: 75; --w: 4.4; }
+.it--reader { --x: 76.5; --y: 62; --w: 15; }
+
+/* reader hit area (click / tap the reader) — same box as the reader art */
+.reader-hit {
+  z-index: 6;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* ───────────────────────── business card ───────────────────────── */
+.card,
+.card-shadow {
+  --cx: 71;
+  --cy: 80;
+  --cw: 14;
+  position: absolute;
+  left: calc(var(--cx) * 1%);
+  top: calc(var(--cy) * 1%);
+  width: calc(var(--cw) * 1%);
+  aspect-ratio: 1.75;
+  transform-origin: 50% 100%;
+}
+.card-shadow {
+  z-index: 2;
+  border-radius: 4%;
+  background: rgb(30 22 10 / 0.85);
+  transform-origin: 50% 100%;
+  opacity: 0.4;
+}
+.card {
+  z-index: 7;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  container-type: inline-size;
+  will-change: transform;
+  border-radius: 3px;
+  transition: opacity 0.16s ease;
+}
+.card.is-slot {
+  z-index: 3;
+}
+.card.is-up {
+  cursor: grabbing;
+}
+.card.is-fading {
+  opacity: 0;
+}
+.intro:not(.kbd) .card:focus-visible {
+  outline: none;
+}
+.card:focus-visible {
+  outline: 2px solid var(--ui-focus, #0b5cd7);
+  outline-offset: 5px;
+}
+.card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10cqw 9cqw 0;
+  border-radius: 3px;
+  text-align: left;
+  color: #23201b;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23p)'/%3E%3C/svg%3E"),
+    linear-gradient(168deg, #fdfcf8 0%, #f3efe6 60%, #ebe6db 100%);
+  /* card-stock edge thickness + hairline */
+  box-shadow:
+    0 1.5px 0 #cfc7b6,
+    0 2px 0 #b9b19f,
+    inset 0 0 0 0.5px rgb(0 0 0 / 0.07),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+.card__name {
+  font: 700 9.4cqw/1.1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  letter-spacing: 0.01em;
+}
+.card__headline {
+  margin-top: 3cqw;
+  font: 600 4.8cqw/1.35 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4d473b;
+}
+.card__stripe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  height: 11%;
+  background: linear-gradient(180deg, #3a3631, #1d1b18 60%, #2c2925);
+  opacity: 0.92;
+}
+
+/* ───────────────────────── screens ───────────────────────── */
+.screen {
+  position: absolute;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+}
+.screen--crt {
+  border-radius: 4% / 5.5%;
+}
+.screen__img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: #000;
+}
+.intro:is([data-phase="booting"], [data-phase="welcome"], [data-phase="transition"]) .screen__img {
+  opacity: 1;
+}
+.screen__boot,
+.screen__term {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+}
+.screen__boot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.intro[data-phase="booting"] .screen__boot {
+  animation: boot-in 0.35s ease 0.7s forwards;
+}
+.intro:is([data-phase="welcome"], [data-phase="transition"]) .screen__term {
+  opacity: 1;
+}
+.screen__term {
+  white-space: pre-wrap;
+  text-align: left;
+}
+.screen__cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.1em;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* XP-era CRT: warm-up line, degauss wobble, scanlines, phosphor */
+.screen--crt .screen__img {
+  background: radial-gradient(90% 90% at 50% 50%, #0a0f0c, #020403);
+}
+.screen--crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    repeating-linear-gradient(180deg, rgb(0 0 0 / 0.26) 0 1px, transparent 1px 3px),
+    radial-gradient(100% 100% at 50% 50%, transparent 62%, rgb(0 0 0 / 0.55) 100%);
+  transition: opacity 0.3s;
+}
+.intro:is([data-phase="booting"], [data-phase="welcome"], [data-phase="transition"]) .screen--crt::after {
+  opacity: 1;
+}
+.intro[data-phase="booting"] .screen--crt .screen__img {
+  animation: crt-on 0.9s ease-out both, degauss 0.8s ease-out 0.35s both;
+}
+.screen__beam {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(60% 50% at 50% 50%, #f4fff8, #bfe9d0);
+  transform: scale(0, 0.006);
+}
+.intro[data-phase="booting"] .screen__beam {
+  animation: crt-beam 0.75s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+.boot-xp__name {
+  margin: 0;
+  font: italic 700 6.4cqw/1 "Trebuchet MS", "Franklin Gothic Medium", Tahoma, sans-serif;
+  color: #f2f2f2;
+  letter-spacing: -0.01em;
+}
+.boot-xp__sub {
+  margin: 1.2cqw 0 7cqw;
+  font: 2.6cqw/1 Tahoma, Verdana, sans-serif;
+  color: #9da7a1;
+  letter-spacing: 0.08em;
+}
+.boot-xp__bar {
+  position: relative;
+  width: 27cqw;
+  height: 3.4cqw;
+  overflow: hidden;
+  border: 0.35cqw solid #9b9e9c;
+  border-radius: 1.2cqw;
+  background: #000;
+}
+.boot-xp__bar span {
+  position: absolute;
+  top: 0.4cqw;
+  bottom: 0.4cqw;
+  width: 1.9cqw;
+  border-radius: 0.3cqw;
+  background: linear-gradient(180deg, #8fb0ff, #2a5be0 45%, #1c3fb6);
+  animation: marquee 1.25s linear infinite;
+}
+.boot-xp__bar span:nth-child(2) {
+  animation-delay: 0.09s;
+}
+.boot-xp__bar span:nth-child(3) {
+  animation-delay: 0.18s;
+}
+.screen--crt .screen__term {
+  padding: 7cqh 7cqw;
+  font: 4cqw/1.55 "Lucida Console", "Courier New", monospace;
+  color: #c4f3d2;
+  text-shadow: 0 0 0.6cqw rgb(140 255 185 / 0.45);
+}
+
+/* present-day LCD: soft wake, neutral mark, thin progress */
+.intro[data-phase="booting"] .screen--lcd .screen__img {
+  animation: lcd-wake 0.8s ease-out both;
+}
+.boot-mac__mark {
+  width: 9cqw;
+  height: 9cqw;
+  color: #e9e9eb;
+}
+.boot-mac__bar {
+  width: 24cqw;
+  height: 0.6cqw;
+  margin-top: 8cqw;
+  overflow: hidden;
+  border-radius: 1cqw;
+  background: rgb(255 255 255 / 0.2);
+}
+.boot-mac__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #f2f2f4;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.intro[data-phase="booting"] .boot-mac__bar span {
+  animation: fill 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.75s forwards;
+}
+.screen--lcd .screen__img {
+  background: #0b0b0d;
+}
+.screen--lcd .screen__term {
+  padding: 8cqh 7cqw;
+  font: 3.4cqw/1.6 "SF Mono", ui-monospace, Menlo, Monaco, monospace;
+  color: #e6e6e8;
+}
+
+/* ───────────────────────── status LEDs ───────────────────────── */
+.led {
+  transition: fill 0.2s ease;
+}
+.led--crt {
+  fill: #7a5d22;
+}
+.led--pc {
+  fill: #4e5547;
+}
+.led--hdd {
+  fill: #5b4a37;
+}
+.led--reader {
+  fill: #8c3527;
+}
+.intro[data-reading] .led--reader {
+  animation: led-read 0.18s steps(1) infinite;
+}
+.intro:is([data-phase="accepted"], [data-phase="booting"], [data-phase="welcome"], [data-phase="transition"]) :is(.led--reader, .led--pc) {
+  fill: #5fe07a;
+  filter: drop-shadow(0 0 1.5px #5fe07a);
+  animation: none;
+}
+.intro:is([data-phase="booting"], [data-phase="welcome"], [data-phase="transition"]) .led--crt {
+  fill: #5fe07a;
+  filter: drop-shadow(0 0 1.5px #5fe07a);
+}
+.intro:is([data-phase="accepted"], [data-phase="booting"]) .led--hdd {
+  animation: led-hdd 0.9s steps(1) infinite;
+}
+
+/* ───────────────────────── chrome: hint + skip ───────────────────────── */
+.intro__hint {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, 3.2vh);
+  z-index: 8;
+  margin: 0;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 14px;
+  color: #1f1b14;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+.intro__hint-alt {
+  font-size: 12px;
+  color: #3d372c;
+}
+.hint--coarse {
+  display: none;
+}
+@media (pointer: coarse) {
+  .hint--fine {
+    display: none;
+  }
+  .hint--coarse {
+    display: inline;
+  }
+}
+.intro:not([data-phase="idle"]) .intro__hint {
+  opacity: 0;
+}
+.intro__skip {
+  position: absolute;
+  right: max(16px, 2.4vw);
+  bottom: max(16px, 3vh);
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid rgb(0 0 0 / 0.14);
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.45);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.3s;
+}
+.intro__skip:hover {
+  background: rgb(255 255 255 / 0.75);
+}
+.intro__skip kbd {
+  padding: 1px 4px;
+  border: 1px solid rgb(0 0 0 / 0.18);
+  border-radius: 3px;
+  font: 10px/1.2 inherit;
+  opacity: 0.7;
+}
+.intro:is([data-phase="transition"], [data-phase="done"]) .intro__skip {
+  opacity: 0;
+}
+.sr-only-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ───────────────────────── exit ───────────────────────── */
+.intro:is([data-phase="transition"], [data-phase="done"]) {
+  opacity: 0;
+  pointer-events: none;
+}
+.intro[data-phase="done"] {
+  transition: opacity 0.3s ease;
+}
+
+/* ───────────────────────── portrait / phones ───────────────────────── */
+@media (max-aspect-ratio: 5 / 6) {
+  .intro {
+    --horizon: 44;
+  }
+  .intro__stage {
+    width: min(100vw, 52.6vh);
+    aspect-ratio: 10 / 19;
+  }
+  .rig .it--tower,
+  .rig .it--mouse {
+    display: none;
+  }
+  .rig--xp .it--mon { --x: 6; --y: 8; --w: 88; }
+  .rig--xp .it--kb { --x: 3; --y: 50.5; --w: 94; }
+  .rig--mac .it--mon { --x: 5; --y: 8; --w: 90; }
+  .rig--mac .it--kb { --x: 9; --y: 53; --w: 82; }
+  .it--reader { --x: 30; --y: 67; --w: 50; }
+  .card,
+  .card-shadow {
+    --cx: 6;
+    --cy: 83.4;
+    --cw: 35.4;
+  }
+  .intro__skip {
+    top: max(62px, 7vh);
+    bottom: auto;
+  }
+}
+
+/* ───────────────────────── reduced motion: crossfades only ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .intro .screen__img,
+  .intro .screen__boot,
+  .intro .screen__term,
+  .intro .card,
+  .intro .rig {
+    transition: opacity 0.35s ease !important;
+    animation: none !important;
+  }
+  .intro .screen__beam,
+  .intro .screen__cursor,
+  .intro .boot-xp__bar span {
+    animation: none !important;
+  }
+  .intro[data-phase="booting"] .screen__boot {
+    opacity: 1;
+  }
+  .intro .boot-mac__bar span {
+    transform: scaleX(0.6);
+  }
+  .intro .boot-xp__bar span:nth-child(1) { left: 30%; }
+  .intro .boot-xp__bar span:nth-child(2) { left: 42%; }
+  .intro .boot-xp__bar span:nth-child(3) { left: 54%; }
+  .intro,
+  .intro[data-phase="done"] {
+    transition: opacity 0.35s ease !important;
+  }
+}
+
+@keyframes boot-in {
+  to { opacity: 1; }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+@keyframes crt-beam {
+  0% { opacity: 1; transform: scale(0, 0.006); }
+  20% { opacity: 1; transform: scale(1, 0.006); }
+  55% { opacity: 0.85; transform: scale(1, 1); }
+  100% { opacity: 0; transform: scale(1, 1); }
+}
+@keyframes crt-on {
+  0%, 30% { opacity: 0; filter: brightness(2.4); }
+  55% { opacity: 1; filter: brightness(1.8) contrast(1.2); }
+  100% { opacity: 1; filter: none; }
+}
+@keyframes degauss {
+  0% { transform: none; }
+  12% { transform: skewX(1.6deg) scale(1.012); filter: hue-rotate(50deg) saturate(1.6); }
+  28% { transform: skewX(-1.1deg) translateX(0.6%); filter: hue-rotate(-30deg); }
+  44% { transform: skewX(0.7deg); filter: hue-rotate(18deg); }
+  62% { transform: skewX(-0.35deg); filter: none; }
+  80% { transform: skewX(0.12deg); }
+  100% { transform: none; }
+}
+@keyframes marquee {
+  from { left: -8cqw; }
+  to { left: 29cqw; }
+}
+@keyframes lcd-wake {
+  from { opacity: 0; filter: brightness(0.3); }
+  to { opacity: 1; filter: none; }
+}
+@keyframes fill {
+  to { transform: scaleX(1); }
+}
+@keyframes led-read {
+  50% { fill: #ffb43c; filter: drop-shadow(0 0 1.5px #ffb43c); }
+}
+@keyframes led-hdd {
+  0%, 30%, 55%, 80% { fill: #ffad3b; }
+  15%, 45%, 70%, 95% { fill: #5b4a37; }
+}
+
+/* ───────────────────────── environment selector ───────────────────────── */
+.envswitch {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  z-index: 1200;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 11px/1 Tahoma, Verdana, sans-serif;
+}
+.envswitch__seg {
+  display: flex;
+  padding: 2px;
+  border: 1px solid #8d9aae;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #fdfdfb, #e9e6da);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.22);
+}
+.envswitch__opt,
+.envswitch__icon {
+  min-height: 22px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: #1d2a3d;
+  font: inherit;
+  cursor: pointer;
+}
+.envswitch__opt:hover {
+  background: rgb(49 106 197 / 0.1);
+}
+[data-env="xp"] .envswitch__opt--xp,
+:root:not([data-env]) .envswitch__opt--xp {
+  background: linear-gradient(180deg, #dcd9cd, #f1efe7);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.22);
+  font-weight: 700;
+}
+.envswitch__icon {
+  display: grid;
+  place-items: center;
+  padding: 0 7px;
+  min-width: 30px;
+  border: 1px solid #8d9aae;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #fdfdfb, #e9e6da);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.22);
+}
+.envswitch__sound {
+  position: relative;
+}
+.envswitch__pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  gap: 10px;
+  min-width: 188px;
+  padding: 12px;
+  border: 1px solid #8d9aae;
+  border-radius: 4px;
+  background: #f5f3ea;
+  color: #1d2a3d;
+  box-shadow: 2px 3px 8px rgb(0 0 0 / 0.25);
+}
+.envswitch__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.envswitch__row input[type="range"] {
+  flex: 1;
+  min-width: 0;
+}
+.envswitch__replay {
+  color: var(--ui-link, #0b39c4);
+}
+
+[data-env="mac"] .envswitch {
+  top: 3px;
+  gap: 4px;
+  font: 500 12px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Inter, system-ui, sans-serif;
+}
+/* solid light pills: readable on the dark translucent menu bar and on the light intro desk */
+[data-env="mac"] .envswitch__seg,
+[data-env="mac"] .envswitch__icon {
+  border: 0;
+  border-radius: 6px;
+  background: #e5e5ea;
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.25);
+}
+[data-env="mac"] .envswitch__opt,
+[data-env="mac"] .envswitch__icon {
+  min-height: 18px;
+  border-radius: 4.5px;
+  color: #1d1d1f;
+}
+[data-env="mac"] .envswitch__opt {
+  color: #3a3a3c;
+}
+[data-env="mac"] .envswitch__opt:hover {
+  background: rgb(0 0 0 / 0.08);
+}
+[data-env="mac"] .envswitch__opt--mac {
+  background: #fff;
+  color: #1d1d1f;
+  box-shadow: 0 0.5px 1.5px rgb(0 0 0 / 0.28);
+  font-weight: 600;
+}
+.envswitch :is(button, a, input):focus-visible {
+  outline: 2px solid #0b5cd7;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 1px #fff;
+}
+[data-env="mac"] .envswitch__pop {
+  border: 0.5px solid rgb(0 0 0 / 0.15);
+  border-radius: 10px;
+  background: rgb(250 250 252 / 0.97);
+  color: #1d1d1f;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.2);
+}
+@media (max-width: 767px) {
+  /* condensed mac menu bar (mark, app, Go ... time): sit in the free gap between Go and the clock */
+  [data-env="mac"] .envswitch {
+    top: 5px;
+    left: 160px;
+    translate: none;
+    gap: 3px;
+  }
+  [data-env="mac"] .envswitch__opt {
+    padding: 0 7px;
+  }
+  [data-env="mac"] .envswitch__icon {
+    min-width: 24px;
+    padding: 0 5px;
+  }
+}
+@media (max-width: 480px) {
+  .envswitch {
+    top: 6px;
+  }
+  [data-env="mac"] .envswitch {
+    top: 5px;
+  }
+}
