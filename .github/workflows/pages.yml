@@ -17,7 +17,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx next build
         env:
-          NEXT_PUBLIC_SITE_URL: https://kadirtutenn.github.io/portfolio
+          NEXT_PUBLIC_SITE_URL: https://kadirtutenn.github.io
           NEXT_TELEMETRY_DISABLED: "1"
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
