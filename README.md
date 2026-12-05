@@ -1,35 +1,22 @@
 # Portfolio
 
-Personal portfolio rendered as a retro desktop: a hardware intro boots into either a Windows XP-style or a macOS-style interface (switchable, same URLs and content), plus a journal, projects, resume PDF, places map and an owner-only CMS.
+Personal portfolio rendered as a retro desktop: a hardware intro boots into either a Windows XP-style or a macOS-style interface (switchable, same URLs and content), plus a journal, projects, resume PDF and places map.
+
+Live: https://kadirtutenn.github.io/portfolio/
 
 ## Stack
-Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind 4, Drizzle + Postgres (Neon in prod), Better Auth (2FA, passkeys), Zustand, Motion, Tiptap, MapLibre, Vercel Blob. Tests: Vitest, Playwright.
+Next.js 16 (static export), React 19, TypeScript, Tailwind 4, Zustand, Motion, MapLibre. Tests: Vitest, Playwright.
 
-## Local setup
+Content is read from `src/content/seed` at build time. There is no server, database or admin.
+
+## Develop
 ```bash
 npm install
-cp .env.example .env.local      # set DATABASE_URL to a local Postgres, BETTER_AUTH_SECRET, ADMIN_EMAIL, ...
-createdb portfolio
-npm run db:migrate
-npm run db:seed
-ADMIN_PASSWORD='<12+ chars>' npx tsx scripts/create-admin.ts   # optional: admin at /admin/login
 npm run dev
+npm run build   # static site in out/
 ```
 
-## Scripts
-| Script | Purpose |
-|---|---|
-| `dev` / `build` / `start` | Next.js |
-| `lint`, `typecheck` | ESLint, `tsc --noEmit` |
-| `test` | Vitest (unit, server, security) |
-| `e2e` | Playwright against `next dev -p 3202` |
-| `db:generate` / `db:migrate` / `db:seed` | Drizzle |
-| `scripts/create-admin.ts`, `check-prod-config.ts`, `backup.ts` | run with `npx tsx` |
+Pushing to `main` deploys to GitHub Pages (`.github/workflows/pages.yml`). The site is served under `/portfolio` (`basePath` in `next.config.ts`).
 
-## Docs
-- [docs/SPEC.md](docs/SPEC.md) product spec
-- [docs/CONTRACTS.md](docs/CONTRACTS.md) routes, modules, rendering model
-- [docs/SECURITY.md](docs/SECURITY.md) threat model and controls
-- [docs/DEPLOY.md](docs/DEPLOY.md) Vercel + Neon deploy, backup, rollback
-- [docs/MISSING_CONTENT.md](docs/MISSING_CONTENT.md) content the owner still has to supply
-- [docs/QA.md](docs/QA.md) QA report
+## License
+[Apache-2.0](LICENSE) © 2026 Abdulkadir Tüten
