@@ -23,6 +23,56 @@ XP also introduced the **Luna** visual style: the blue taskbar, the green Start 
 Microsoft ended **extended support on April 8, 2014**, more than twelve years after release, which is part of why XP stayed on so many machines for so long.
 `;
 
+const ROUTER_BODY = `Most LLM apps start with one model and one prompt. Then the bills arrive, latency spikes on simple questions, and a hard question gets a weak answer. The fix is rarely a better model. It is a **router**: a small piece of code that decides which model handles which request.
+
+## The idea
+
+Send easy requests to a cheap, fast model. Send hard ones to a strong, slow one. Fall back when something fails. That is the whole pattern.
+
+\`\`\`ts
+type Route = { model: string; maxTokens: number };
+
+const routes: Record<"easy" | "hard", Route> = {
+  easy: { model: "small-fast-model", maxTokens: 512 },
+  hard: { model: "large-model", maxTokens: 4096 },
+};
+
+function classify(prompt: string): "easy" | "hard" {
+  const long = prompt.length > 1500;
+  const needsReasoning = /\\b(prove|plan|compare|debug|why)\\b/i.test(prompt);
+  return long || needsReasoning ? "hard" : "easy";
+}
+
+async function answer(prompt: string) {
+  const route = routes[classify(prompt)];
+  try {
+    return await call(route.model, prompt, route.maxTokens);
+  } catch {
+    return call(routes.hard.model, prompt, routes.hard.maxTokens); // fallback
+  }
+}
+\`\`\`
+
+A keyword check is a crude classifier, and that is fine for a first version. It is cheap, predictable and easy to debug.
+
+## What a router buys you
+
+- **Cost:** most traffic is easy. Paying large-model prices for it is waste.
+- **Latency:** small models answer faster, so the common path feels instant.
+- **Resilience:** one provider having a bad hour should not take your product down.
+- **Control:** a token budget per route turns a surprise invoice into a number you chose.
+
+## Where it gets harder
+
+- **Classification errors:** a hard question routed as easy gives a confident wrong answer. Log the route next to the outcome and review the misses.
+- **Evaluation:** you can only tune a router if you can score answers. Keep a small test set and re-run it when you change a rule.
+- **Drift:** models change and prices change. Keep routes in config, not scattered through the code.
+
+## Start small
+
+Begin with two routes and one fallback. Record the model, token usage and latency of every call. Only when that data shows a clear pattern is it worth replacing the keyword check with a learned classifier or a small model that triages requests. Until then, a router is just an \`if\`, and that is the point.
+`;
+
 const article = (slug: string, title: string, category: string, excerpt = "", body = ""): EntryInput => ({
   type: "article",
   slug,
@@ -56,6 +106,22 @@ export const articleEntries: EntryInput[] = [
       excerpt: "Why Windows XP mattered: the NT kernel at home, the Luna look, Service Pack 2 and a support life of more than twelve years.",
       category: "Technology History",
       tags: ["Windows XP", "Operating Systems"],
+    },
+  },
+  {
+    ...article(
+      "router-is-all-you-need",
+      "Router Is All You Need",
+      "Artificial Intelligence",
+      "A simple model router in a few lines: cheap model for easy requests, strong model for hard ones, a fallback for failures.",
+      ROUTER_BODY,
+    ),
+    status: "published",
+    publishedAt: new Date("2026-12-05T00:00:00Z"),
+    data: {
+      excerpt: "A simple model router in a few lines: cheap model for easy requests, strong model for hard ones, a fallback for failures.",
+      category: "Artificial Intelligence",
+      tags: ["LLM", "Routing", "Cost"],
     },
   },
   idea("why-im-building-my-own-medical-nlp-engine", "Why I'm Building My Own Medical NLP Engine", "AI Research"),
