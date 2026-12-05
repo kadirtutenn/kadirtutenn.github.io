@@ -2,6 +2,7 @@
 // Verified facts only. Unknown → leave the entry as status "draft" with empty fields.
 import type { EntryInput } from "../types";
 import { articleEntries, interestEntries } from "./articles";
+import { labEntries } from "./lab";
 import { careerEntries } from "./career";
 import { openSourceEntries, projectEntries } from "./projects";
 import { skillEntries } from "./skills";
@@ -15,5 +16,6 @@ export const seedEntries: EntryInput[] = [
   ...openSourceEntries,
   ...skillEntries,
   ...articleEntries,
+  ...labEntries,
   ...interestEntries,
 ];
